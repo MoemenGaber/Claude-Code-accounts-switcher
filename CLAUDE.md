@@ -41,6 +41,17 @@ node bin/_cca.js --shell-block       # prints the shell function for this OS
 - **Test through the command line:** real executable, temporary home, stub `claude`. Write the failing test first.
 - Claude Code's file layout is internal and changes between versions. Keep that knowledge in one module, and check it against the installed version before relying on it.
 
+## Git and GitHub identity
+
+Everything in this repo uses the maintainer's **personal** GitHub account: commits, pushes, PRs, issues and releases.
+
+Before the first commit or push of a session:
+
+1. Run `gh auth switch -u MoemenGaber`, then check that `gh api user -q .login` prints `MoemenGaber`.
+2. Check that `git config user.name` prints `moemengaber` and `git config user.email` is the personal address, not a work one. Set them for this repo only, never with `--global`.
+
+If an unpushed commit has the wrong author, fix it before pushing with `git commit --amend --reset-author --no-edit`.
+
 ## Publishing
 
 - This repo and its issues are public. Keep real paths, emails, account identifiers and transcript contents out of code, fixtures, docs and issues.
